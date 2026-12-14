@@ -1,0 +1,53 @@
+! Standard GE closure of the GTAPv7 model (as in the RunGTAP NCORS3x3 version's standard.cls):
+! psave varies by region, pfactwld is the numeraire.
+Exogenous
+         pop
+         psaveslack pfactwld
+         profitslack incomeslack endwslack
+         cgdslack
+         tradslack
+         ams atm atf ats atd
+         aosec aoreg avasec avareg
+         aintsec aintreg aintall
+         afcom afsec afreg afecom afesec afereg
+         aoall afall afeall
+         au dppriv dpgov dpsave
+         to tinc
+         tpreg tm tms tx txs
+         qe
+         qesf;
+Rest endogenous;
+
+
+! Shockable elements
+Shock tms("crops","mena","eu") = 1;
+Shock tms("crops","oceania","eu") = 1;
+Shock tms("crops","asia","eu") = 1;
+Shock tms("crops","americas","eu") = 1;
+Shock tms("crops","oth_europe","eu") = 1;
+Shock tms("crops","ssa","eu") = 1;
+Shock tms("animals","oceania","eu") = 1;
+Shock tms("animals","asia","eu") = 1;
+Shock tms("animals","americas","eu") = 1;
+Shock tms("animals","oth_europe","eu") = 1;
+Shock tms("animals","mena","eu") = 1;
+Shock tms("animals","ssa","eu") = 1;
+Shock tms("extract","oceania","eu") = 1;
+Shock tms("extract","asia","eu") = 1;
+Shock tms("extract","americas","eu") = 1;
+Shock tms("extract","oth_europe","eu") = 1;
+Shock tms("extract","mena","eu") = 1;
+Shock tms("extract","ssa","eu") = 1;
+Shock tms("proc_food","oceania","eu") = 1;
+Shock tms("proc_food","asia","eu") = 1;
+Shock tms("proc_food","americas","eu") = 1;
+Shock tms("proc_food","oth_europe","eu") = 1;
+Shock tms("proc_food","mena","eu") = 1;
+Shock tms("proc_food","ssa","eu") = 1;
+Shock tms("manuf","oceania","eu") = 1;
+Shock tms("manuf","asia","eu") = 1;
+Shock tms("manuf","americas","eu") = 1;
+Shock tms("manuf","oth_europe","eu") = 1;
+Shock tms("manuf","mena","eu") = 1;
+Shock tms("manuf","ssa","eu") = 1;
+Shock qe("capital","eu") = 1;
