@@ -1,5 +1,5 @@
 # Writes the GTAP Julia package's public sample data (get_sample_data(), 7 regions x 6 sectors, from the
-# free GTAP 9 database) as GTAP v7 HAR files (basedata.har, default.prm, sets.har) for the fast GTAP solver.
+# free GTAP 9 database) as GTAP v7 HAR files (basedata.har, default.prm, sets.har) for gtap-fast-solver.
 # Element names are shortened to valid 12-character GEMPACK names (same order as the sample).
 using GlobalTradeAnalysisProjectModelV7, NamedArrays
 const OUTD = ARGS[1]; mkpath(OUTD)   # julia write_sample_har.jl <output folder>

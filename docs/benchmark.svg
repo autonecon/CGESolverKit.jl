@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="590" viewBox="0 0 940 590" font-family="Helvetica,Arial,sans-serif">
+<rect width="940" height="590" fill="#ffffff"/>
+<text x="24" y="38" font-size="20" font-weight="700" fill="#191919">Seconds per scenario solve, GTAP v7 in Julia</text>
+<text x="24" y="62" font-size="13" fill="#666666">Same data, same three shocks, one 4-core 15 GB machine. Each dot is one solve; log scale; lower is faster.</text>
+<text x="24" y="80" font-size="13" fill="#666666">Set-up = one-off calibration (JuMP solvers) or preparation (gtap-fast-solver), before any scenario.</text>
+<text x="24" y="124" font-size="14" font-weight="700" fill="#191919">GTAP Julia sample data, 7 regions x 6 sectors (shocks: EU tariff, EU tariffs +25 pts, EU capital -10%)</text>
+<text x="802" y="124" font-size="11" fill="#666666">set-up | memory</text>
+<line x1="250.0" y1="134" x2="250.0" y2="254" stroke="#e6e6e6"/>
+<line x1="370.6" y1="134" x2="370.6" y2="254" stroke="#e6e6e6"/>
+<line x1="491.2" y1="134" x2="491.2" y2="254" stroke="#e6e6e6"/>
+<line x1="611.8" y1="134" x2="611.8" y2="254" stroke="#e6e6e6"/>
+<line x1="732.5" y1="134" x2="732.5" y2="254" stroke="#e6e6e6"/>
+<text x="238" y="153.0" font-size="13" fill="#191919" text-anchor="end">Ipopt (exact Hessian)</text>
+<circle cx="508.7" cy="149.0" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="529.5" cy="149.0" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="496.9" cy="149.0" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="802" y="153.0" font-size="12" fill="#191919">13 s</text>
+<text x="238" y="183.0" font-size="13" fill="#191919" text-anchor="end">CGESolverKit (zero Hessian)</text>
+<circle cx="369.6" cy="179.0" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="326.4" cy="179.0" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="293.6" cy="179.0" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="802" y="183.0" font-size="12" fill="#191919">0.8 s</text>
+<text x="238" y="213.0" font-size="13" fill="#191919" text-anchor="end">NewtonJuMP</text>
+<circle cx="327.6" cy="209.0" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="302.0" cy="209.0" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="341.2" cy="209.0" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="802" y="213.0" font-size="12" fill="#191919">0.7 s</text>
+<text x="238" y="243.0" font-size="13" fill="#191919" text-anchor="end">gtap-fast-solver</text>
+<circle cx="439.1" cy="239.0" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="431.5" cy="239.0" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="786.0" y="243.0" font-size="12" fill="#191919" text-anchor="end">1 failed</text>
+<text x="802" y="243.0" font-size="12" fill="#191919">118 s</text>
+<text x="250.0" y="270" font-size="11" fill="#666666" text-anchor="middle">0.1 s</text>
+<text x="370.6" y="270" font-size="11" fill="#666666" text-anchor="middle">1 s</text>
+<text x="491.2" y="270" font-size="11" fill="#666666" text-anchor="middle">10 s</text>
+<text x="611.8" y="270" font-size="11" fill="#666666" text-anchor="middle">100 s</text>
+<text x="732.5" y="270" font-size="11" fill="#666666" text-anchor="middle">1000 s</text>
+<text x="24" y="314" font-size="14" font-weight="700" fill="#191919">2022 data from public sources, 16 regions x 24 sectors (shocks: US tariff, US tariffs +25 pts, US capital -10%)</text>
+<text x="802" y="314" font-size="11" fill="#666666">set-up | memory</text>
+<line x1="250.0" y1="324" x2="250.0" y2="444" stroke="#e6e6e6"/>
+<line x1="370.6" y1="324" x2="370.6" y2="444" stroke="#e6e6e6"/>
+<line x1="491.2" y1="324" x2="491.2" y2="444" stroke="#e6e6e6"/>
+<line x1="611.8" y1="324" x2="611.8" y2="444" stroke="#e6e6e6"/>
+<line x1="732.5" y1="324" x2="732.5" y2="444" stroke="#e6e6e6"/>
+<text x="238" y="343.0" font-size="13" fill="#191919" text-anchor="end">Ipopt (exact Hessian)</text>
+<text x="256" y="343.0" font-size="12" fill="#666666" stroke="#ffffff" stroke-width="5" paint-order="stroke">out of memory (15 GB) on the first shock, after 19 min; calibration not finished either</text>
+<text x="802" y="343.0" font-size="12" fill="#191919"></text>
+<text x="238" y="373.0" font-size="13" fill="#191919" text-anchor="end">CGESolverKit (zero Hessian)</text>
+<circle cx="558.2" cy="369.0" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="499.2" cy="369.0" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="483.9" cy="369.0" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="802" y="373.0" font-size="12" fill="#191919">51 s | 3.0 GB</text>
+<text x="238" y="403.0" font-size="13" fill="#191919" text-anchor="end">NewtonJuMP</text>
+<circle cx="584.4" cy="399.0" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="591.9" cy="399.0" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="536.7" cy="399.0" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="802" y="403.0" font-size="12" fill="#191919">216 s | 5.0 GB</text>
+<text x="238" y="433.0" font-size="13" fill="#191919" text-anchor="end">gtap-fast-solver</text>
+<circle cx="452.8" cy="429.0" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="786.0" y="433.0" font-size="12" fill="#191919" text-anchor="end">2 failed</text>
+<text x="802" y="433.0" font-size="12" fill="#191919">120 s *</text>
+<text x="250.0" y="460" font-size="11" fill="#666666" text-anchor="middle">0.1 s</text>
+<text x="370.6" y="460" font-size="11" fill="#666666" text-anchor="middle">1 s</text>
+<text x="491.2" y="460" font-size="11" fill="#666666" text-anchor="middle">10 s</text>
+<text x="611.8" y="460" font-size="11" fill="#666666" text-anchor="middle">100 s</text>
+<text x="732.5" y="460" font-size="11" fill="#666666" text-anchor="middle">1000 s</text>
+<text x="24" y="500" font-size="11.5" fill="#666666">gtap-fast-solver failures: GMRES stopped (its default accurate setting). * Run on a variant with two labour types made sluggish</text>
+<text x="24" y="516" font-size="11.5" fill="#666666">and sector-specific, because its built-in model needs those factor types; the public data has only mobile labour and capital.</text>
+<text x="24" y="532" font-size="11.5" fill="#666666">16x24: the data's capital stock was raised to capital income / 0.75 in 7 regions so the model calibrates; same data for all.</text>
+<text x="24" y="548" font-size="11.5" fill="#666666">Larger maps: 51x51 could not be set up by the GTAP package from this data (no solver ran); 31x35 not run in time.</text>
+<text x="24" y="564" font-size="11.5" fill="#666666">Zero Hessian and NewtonJuMP answers agree to 3e-10. Full table and caveats: benchmark/README.md.</text>
+</svg>

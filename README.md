@@ -6,9 +6,9 @@ A CGE model is a square system of equations: as many equations as unknowns, and 
 
 It is a plug-in. It changes how a solve is set up, not a model's equations or data. It works on any square JuMP model written with `@constraint`. Extra helpers load automatically for the Julia GTAP v7 model ([GlobalTradeAnalysisProjectModelV7.jl](https://github.com/mivanic/GlobalTradeAnalysisProjectModelV7.jl) v1.0).
 
-![Seconds per scenario solve on the GTAP v7 sample data](docs/benchmark_sample.png)
+![Seconds per scenario solve on GTAP v7 in Julia](docs/benchmark.png)
 
-On the GTAP package's public sample data, a scenario takes 0.2 to 1.0 s with the zero Hessian, against 11 to 21 s with JuMP's exact Hessian. The answers agree to 1e-7. NewtonJuMP, the GTAP package's own default solver, is just as fast on this small database. CGESolverKit is for models you want to keep solving with Ipopt. The scripts and the full table are in [`benchmark/`](benchmark/README.md).
+On the GTAP package's small sample data, a scenario takes 0.2 to 1.0 s with the zero Hessian, against 11 to 21 s with JuMP's exact Hessian, and NewtonJuMP is just as fast. On a larger 16-region, 24-sector map, the zero Hessian solves each shock in 9 to 36 s and calibrates in 51 s; NewtonJuMP takes 24 to 68 s and 216 s; with the exact Hessian the first shock ran out of memory on a 15 GB machine after 19 minutes. gtap-fast-solver, built for the standard GTAP model at full size, solved the tariff shock fastest (4.8 s after a 120 s one-off preparation) but stopped on the other two. Full table, conditions and caveats: [`benchmark/`](benchmark/README.md).
 
 ## Install
 
@@ -77,6 +77,18 @@ Run `julia --project -e 'using Pkg; Pkg.test()'`. It checks:
 - that a stepped solve gives the same answers as one solve;
 - that Ipopt options are parsed correctly;
 - that the guard throws an error for a non-square model and for an inequality constraint.
+
+## Related work
+
+CGESolverKit sits alongside other Julia tools for solving CGE models. They do different jobs:
+
+- **GTAP v7 in Julia**: [GlobalTradeAnalysisProjectModelV7.jl](https://github.com/mivanic/GlobalTradeAnalysisProjectModelV7.jl) by Maroš Ivanič. It runs the GTAP v7 model in Julia from data aggregation to results. CGESolverKit's GTAP helpers are built for its v1.0.
+- **NewtonJuMP**: [NewtonJuMP.jl](https://github.com/noejn2/NewtonJuMP.jl) by Noé J. Nava and Maroš Ivanič. A Newton solver for square JuMP models, and the default solver of the GTAP v7 package from v1.0.
+- **gtap-fast-solver**: [gtap-fast-solver](https://github.com/AlexiKravchenko/gtap-fast-solver) by Alexey Kravchenko. A solver written for the standard GTAP v7 model on full-size databases. It follows the linearised model from the old equilibrium to the new one (Gauss–Legendre collocation, one matrix factor per database). Documented in Kravchenko, A. (2026), *A fast Julia solver for the GTAP model: Speed and accuracy on the full GTAP 12b Data Base*, ESCAP Trade, Investment and Innovation Working Paper ESCAP/2-WP/177, United Nations ESCAP, https://hdl.handle.net/20.500.12870/11090.
+- **Ipopt**: Wächter, A. and Biegler, L. T. (2006), "On the implementation of a primal-dual interior point filter line search algorithm for large-scale nonlinear programming", *Mathematical Programming* 106(1), 25–57, https://doi.org/10.1007/s10107-004-0559-y.
+- **JuMP**: Lubin, M., Dowson, O., Dias Garcia, J., Huchette, J., Legat, B. and Vielma, J. P. (2023), "JuMP 1.0: Recent improvements to a modeling language for mathematical optimization", *Mathematical Programming Computation* 15, 581–589, https://doi.org/10.1007/s12532-023-00239-3.
+
+The benchmark in [`benchmark/`](benchmark/README.md) runs all of these on the same public data and shocks. It is a comparison of speed on one machine, not a ranking: gtap-fast-solver is built for the standard GTAP model at full size, and CGESolverKit for any square JuMP model solved with Ipopt.
 
 ## Licence
 
